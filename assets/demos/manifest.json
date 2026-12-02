@@ -37,10 +37,10 @@
       "poster_sha256": "139fc4741f759b599f546f4fc12cab30fac5b05a1ec98157098158bed6300d56"
     },
     {
-      "id": "desolder",
+      "id": "pcb-rework",
       "title": "双臂换芯",
-      "video": "desolder.mp4",
-      "poster": "desolder.jpg",
+      "video": "pcb-rework.mp4",
+      "poster": "pcb-rework.jpg",
       "width": 1280,
       "height": 600,
       "frames": 2835,
@@ -51,7 +51,7 @@
       "source_sha256": "8b07d5b093584baf0508a1987a9305f64c97ea1a95578842bcbd6a4327650d26",
       "source_ref": "engineering-archive/测试2_密集电路板/完整换芯_RGBT.mp4",
       "poster_time_seconds": 25,
-      "poster_sha256": "03039a912c782942a95ff53987f57c4ccd45ddb1433a913048b67b23d84c9df1"
+      "poster_sha256": "7cb321e04e363f0248f362507c83eb8361804656d3f61e0342186dab41ad48e6"
     },
     {
       "id": "tunnel",
@@ -88,56 +88,15 @@
       "poster_sha256": "af1e9e2dceb49369e8e49230f7ac5de9257dc5020bc36e3c823a55e25b25414b"
     }
   ],
-  "core_demo": [
-    {
-      "id": "thermal-history-desktop",
-      "video": "../thermal-history-demo.mp4",
-      "poster": "../thermal-history-poster.jpg",
-      "width": 640,
-      "height": 180,
-      "duration_seconds": 28,
-      "bytes": 253821,
-      "sha256": "669392780583053cd762364364931bd453fd312ae4a6360a766fb47dd3b04178",
-      "poster_sha256": "b19287d2bd63fad05ac1279f2c0685e6f8595fc5f56ba10e01e7bba77bdeb930",
-      "source_ref": "../thermal-history-demo.gif",
-      "derivation": "源GIF第10至38秒，裁去底部参数和曲线；未放大或锐化"
-    },
-    {
-      "id": "thermal-history-mobile",
-      "video": "../thermal-history-mobile.mp4",
-      "poster": "../thermal-history-mobile-poster.jpg",
-      "width": 212,
-      "height": 360,
-      "duration_seconds": 28,
-      "bytes": 179477,
-      "sha256": "3346945da9b63a9ea257f363e7cef1e42e4e01201553f132c4870829f129c112",
-      "poster_sha256": "a4f6f1dce5a806c724e024ef33471a7e0b7dbf9406feb500b210b6275948c4e3",
-      "source_ref": "../thermal-history-demo.gif",
-      "derivation": "同一节选的RGB与全景热观测上下排列；未放大或锐化"
-    }
-  ],
-  "data_output": {
-    "format": "HTML sequence with 16 original frame crops",
-    "manifest": "../sequence/manifest.json",
-    "source_ref": "../thermal-interaction-sequence.png",
-    "derivation": "按原始帧边界裁切并去除分隔白线；不使用整图反色、遮罩、锐化或温标"
-  },
-  "workflow_observations": [
-    {
-      "file": "../flow-rgb.png",
-      "width": 176,
-      "height": 88,
-      "bytes": 14579,
-      "sha256": "8cd8bf9b53bf383aa5ef7d232f85f5b1db09f3fab366011eb1fedee41aad9357",
-      "source_ref": "../thermal-interaction-sequence.png"
-    },
-    {
-      "file": "../flow-thermal.png",
-      "width": 176,
-      "height": 86,
-      "bytes": 2280,
-      "sha256": "43d792c43d2ab5b2cf9424c4484da9cec613ad5df908480f50af84bd8949178c",
-      "source_ref": "../thermal-interaction-sequence.png"
-    }
-  ]
+  "daily_demo": {
+    "id": "sticky-lesson-r13",
+    "title": "热风揭海报",
+    "video": "sticky-lesson-r13.mp4",
+    "poster": "sticky-lesson-r13.jpg",
+    "duration_seconds": 24.0,
+    "bytes": 2786609,
+    "sha256": "fe8761ff0097f4e59ff115133890dcec92d82eb5663c30d1ae628e847d5fe935",
+    "width": 1280,
+    "height": 600
+  }
 }

@@ -1,34 +1,25 @@
-# TRR：机器人操作温度仿真
+# TRR — Thermal Renderer for Robot
 
-[打开中文展示页](https://beveryang.github.io/TRR-Thermal-Renderer-for-Robot/)
+[项目网站](https://beveryang.github.io/TRR-Thermal-Renderer-for-Robot/)
 
-TRR 是面向机器人操作的温度仿真器，属于具身物理仿真器，模拟操作过程中物体和接触区域的升温、传热与冷却，并通过同步的可见光与热红外观测获取温度变化数据。
+TRR 模拟机器人操作中的温度变化，生成同步可见光、热红外与数值温度观测。
 
-展示页按以下顺序介绍项目：
+## 当前演示
 
-1. TRR 定义与工作流程。
-2. 热工件接触、转移和冷却的完整示例。
-3. 月面装配、复杂焊接、热风拆焊、隧道救援和轨道维修五段参考控制仿真。
-4. 场景配置、交互运行与同步数据记录。
-5. 可用领域、产品形式及论文中的方法验证。
-6. 论文、代码、团队与后续方向。
+- 热风揭海报：24秒 RGB-T 并排演示。
+- 多品种 PCB 混线返修、月面装配、复杂焊接、隧道救援、轨道维修。
 
-页面中的温度伪彩图用于温度场可视化，不直接等同于某一型号热红外传感器的完整成像模型。五场景视频不是训练策略的实机评测，不同案例的温度范围以各自画面标注为准。
+页面支持中文与英文，场景视频由用户主动播放。
 
-## 论文与引用
+## 本地预览与维护
 
-[阅读 TRR 论文](https://arxiv.org/html/2611.20792v1)
+运行 `python -m http.server 8765 --bind 127.0.0.1`，打开 `http://127.0.0.1:8765/`。
 
-```bibtex
-@misc{yang_trr,
-  title  = {TRR: A Thermal Interaction Engine for Robot Simulation and RGBT Data Generation},
-  author = {Yang, Biwen and Cao, Zhe and Zhang, Jin and Sun, Haoyang and Hu, Zonglu and Zhao, Jintao and Zhang, Zhehao and Chen, Kaizheng and Liu, Chengyi and Wei, Chengyu and Wu, Siyuan and Zhang, Ruiheng},
-  year   = {2026},
-  url    = {https://github.com/BeverYang/TRR-Thermal-Renderer-for-Robot},
-  note   = {Preprint: \url{https://arxiv.org/html/2611.20792v1}}
-}
-```
+首页生成源为 `tools/build_site.py`，样式为 `assets/css/site.css`，交互为 `assets/js/site.js`。日常任务配置为 `assets/js/demo-config.js`，生成器保留已有配置。场景视频与来源见 `assets/demos/manifest.json`。
 
-## 许可与来源
+## 联系
 
-视频、封面及其派生关系见 [媒体清单](assets/demos/manifest.json)；原有图像与模型的作者版权不变。许可信息以项目仓库中实际发布的许可文件为准。
+Biwen Yang：biwen.yang@bit.edu.cn  
+Ruiheng Zhang：ruiheng.zhang@bit.edu.cn
+
+Beijing Institute of Technology · Chizhi Lab

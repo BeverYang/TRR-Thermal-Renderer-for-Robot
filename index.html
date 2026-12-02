@@ -1,316 +1,104 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRR｜机器人操作温度仿真</title>
-  <meta name="description" content="TRR 是面向机器人操作的温度仿真器，模拟操作过程中的升温、传热与冷却，并提供同步可见光与热红外观测。">
-  <meta name="theme-color" content="#101214">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <link rel="icon" href="assets/trr-logo.png">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261125-9">
-  <script src="assets/js/site.js?v=20261125-9" defer></script>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>TRR · 进入热世界</title>
+ <meta name="description" content="TRR：面向机器人操作的温度仿真器。模拟操作中的温度变化，生成同步的可见光与热红外观测。">
+ <meta name="theme-color" content="#101113">
+ <link rel="canonical" href="https://beveryang.github.io/TRR-Thermal-Renderer-for-Robot/">
+ <meta property="og:title" content="TRR · 进入热世界">
+ <meta property="og:description" content="机器人需要学会温度，利用温度。探索 TRR 的温度仿真与机器人操作场景。">
+ <meta property="og:type" content="website"><meta property="og:image" content="https://beveryang.github.io/TRR-Thermal-Renderer-for-Robot/assets/trr-overview.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="assets/trr-logo.png">
+ <link rel="stylesheet" href="assets/css/site.css?v=20261130-2">
+ <script src="assets/js/demo-config.js?v=20261130-1" defer></script>
+ <script src="assets/js/site.js?v=20261130-1" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <nav class="site-nav" data-site-nav aria-label="页面导航">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#overview" aria-label="TRR 首页">
-        <img src="assets/trr-logo.png?v=20261125-9" alt="" width="32" height="32">
-        <span>TRR · Thermal Renderer for Robot</span>
-      </a>
-      <div class="nav-links">
-        <a href="#interaction">仿真示例</a>
-        <a href="#scenarios">应用场景</a>
-        <a class="nav-resource" href="#resources">论文与代码</a>
-      </div>
+ <a class="skip-link" href="#main"><span data-zh="跳到正文" data-en="Skip to content">跳到正文</span></a>
+ <header class="nav"><div class="nav-inner">
+  <a class="brand" href="#overview" aria-label="TRR"><img src="assets/thermal-mark.svg" alt="" width="28" height="28"><strong>TRR<span class="brand-period">.</span></strong></a>
+  <nav aria-label="页面导航" data-aria-zh="页面导航" data-aria-en="Page navigation"><a href="#label-demo"><span data-zh="温度与动作" data-en="Temperature &amp; action">温度与动作</span></a><a href="#scenarios"><span data-zh="任务场景" data-en="Scenarios">任务场景</span></a><a href="#platform"><span data-zh="工作流程" data-en="Workflow">工作流程</span></a></nav>
+  <div class="nav-actions"><button id="language" type="button" aria-label="Switch to English">EN</button><a class="nav-github" href="https://github.com/BeverYang/TRR-Thermal-Renderer-for-Robot" target="_blank" rel="noopener">GitHub</a></div>
+ </div></header>
+ <main id="main">
+  <section class="hero wrap" id="overview">
+   <div class="hero-topline"><span class="eyebrow-right"><span data-zh="从看见温度，到利用温度" data-en="FROM SENSING TO ACTING">从看见温度，到利用温度</span></span></div>
+   <div class="hero-grid">
+    <div class="hero-copy"><div class="hero-lockup"><div class="wordmark" aria-hidden="true">TRR<span>.</span></div><span class="hero-fullname">THERMAL RENDERER FOR ROBOT</span></div>
+     <h1 data-zh="进入热世界。" data-en="Enter the thermal world.">进入热世界。</h1>
+     <p class="hero-description" data-zh="面向机器人操作的温度仿真器。模拟操作中的温度变化，生成同步的可见光与热红外观测。" data-en="A temperature simulator for robot manipulation. Simulate temperature changes during interaction, with synchronized RGB and thermal observations.">面向机器人操作的温度仿真器。模拟操作中的温度变化，生成同步的可见光与热红外观测。</p>
     </div>
-  </nav>
+    <div class="hero-observatory">
+     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+     <div class="observation-card rgb-card"><div class="media-label"><span>RGB</span><span data-zh="看见场景" data-en="THE VISIBLE SCENE">看见场景</span></div><img src="assets/sequence/transfer-rgb-4.png" alt="工件转移后的可见光观测" data-alt-zh="工件转移后的可见光观测" data-alt-en="RGB observation after transferring the workpiece" fetchpriority="high"></div>
+     <div class="observation-card thermal-card"><div class="media-label"><span>THERMAL</span><span data-zh="看见温度" data-en="THE THERMAL VIEW">看见温度</span></div><img src="assets/sequence/transfer-thermal-4.png" alt="同一时刻的热观测" data-alt-zh="同一时刻的热观测" data-alt-en="Thermal observation at the same instant" fetchpriority="high"></div>
+    </div>
+   </div>
+  </section>
 
-  <main id="main">
-    <section class="section hero-section" id="overview" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-copy">
-          <h1 id="hero-title">TRR： 模拟机器人操作中的温度变化</h1>
-          <p class="hero-description">TRR 是面向机器人操作的温度仿真器，属于具身物理仿真器。它模拟操作过程中物体和接触区域升温、传热与冷却，并通过同步的可见光与热红外观测，获取温度变化数据。</p>
-        </div>
+  <section class="demo-section" id="label-demo"><div class="wrap demo-grid">
+   <div class="demo-copy"><p class="eyebrow accent"><span data-zh="一个日常任务" data-en="A SIMPLE EVERYDAY TASK">一个日常任务</span></p>
+    <h2><span data-zh="机器人需要学会温度，" data-en="Robots need to understand temperature,">机器人需要学会温度，</span><br><span class="accent" data-zh="利用温度" data-en="and use it.">利用温度</span></h2>
+    <p class="demo-subtitle" data-zh="温度既是动作的条件，也是动作的结果和历史" data-en="Temperature shapes an action, changes with it, and records what happened.">温度既是动作的条件，也是动作的结果和历史</p>
+    <p class="demo-description" data-zh="揭下一张海报，需要先把胶层加热。机器人用热风来回扫过海报，根据温度分布补热冷区；复查加热状态后，再逐步揭下海报。" data-en="To remove a poster, first warm the adhesive. The robot sweeps hot air over the poster and reheats cooler areas according to the temperature distribution. After checking the heating state, it gradually peels the poster away.">揭下一张海报，需要先把胶层加热。机器人用热风来回扫过海报，根据温度分布补热冷区；复查加热状态后，再逐步揭下海报。</p>
+   </div>
+   <figure class="label-demo-frame">
+    <div class="demo-toolbar"><span><span data-zh="热风揭海报" data-en="HOT-AIR POSTER REMOVAL">热风揭海报</span></span><span class="demo-status" id="demo-status"><span data-zh="仿真演示" data-en="SIMULATION DEMO">仿真演示</span></span></div>
+    <div class="label-stage" id="label-stage"><img class="label-placeholder" id="label-placeholder" src="assets/demos/sticky-lesson-r13.jpg" alt="热风加热海报的同步可见光与红外画面" data-alt-zh="热风加热海报的同步可见光与红外画面" data-alt-en="Synchronized RGB and infrared views of hot-air poster heating">
+     <video id="label-video" controls playsinline preload="none" hidden aria-label="热风揭海报仿真演示" data-aria-zh="热风揭海报仿真演示" data-aria-en="Hot-air poster removal simulation"></video>
+     <div class="placeholder-caption" id="placeholder-caption" hidden><span data-zh="演示封面" data-en="DEMO POSTER">演示封面</span><strong data-zh="视频暂不可用，请稍后重试" data-en="Video unavailable. Please try again later.">视频暂不可用，请稍后重试</strong></div>
+    </div>
+   </figure>
+  </div></section>
 
-        <h2 class="sr-only">TRR 工作流程</h2>
-        <ol class="hero-flow">
-          <li class="flow-step">
-            <div class="flow-visual" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <path d="M26 54h68v14H26z" stroke="currentColor" stroke-width="2"/>
-                <path d="M42 30h36v24H42z" stroke="currentColor" stroke-width="2"/>
-                <path d="M48 24v-8m12 8v-8m12 8v-8" stroke="#F28A52" stroke-width="2" stroke-linecap="round"/>
-                <path d="M18 68h84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="flow-copy">
-              <span class="step-kicker">输入</span>
-              <h3>设置场景与初始温度</h3>
-              <p>工件、材料、环境与机器人</p>
-            </div>
-          </li>
-          <li class="flow-step">
-            <div class="flow-visual" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <path d="M22 14h22v18H22zm54 0h22v18H76zM44 23h32M33 32l12 18m42-18L75 50" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M45 46h30v20H45z" stroke="#F28A52" stroke-width="2"/>
-                <path d="M54 66v7m12-7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="flow-copy">
-              <span class="step-kicker">操作</span>
-              <h3>执行机器人操作</h3>
-              <p>抓取、接触、移动或加工</p>
-            </div>
-          </li>
-          <li class="flow-step">
-            <div class="flow-visual" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <defs>
-                  <linearGradient id="flow-heat" x1="35" y1="65" x2="85" y2="20" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#30363D"/>
-                    <stop offset=".55" stop-color="#F28A52"/>
-                    <stop offset="1" stop-color="#F1F2F3"/>
-                  </linearGradient>
-                </defs>
-                <path d="M35 25h50v40H35z" fill="url(#flow-heat)" stroke="currentColor" stroke-width="2"/>
-                <path d="M26 65h68M44 18v-8m16 8V8m16 10V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="flow-copy">
-              <span class="step-kicker">仿真</span>
-              <h3>模拟热状态变化</h3>
-              <p>展示温度随时间的变化</p>
-            </div>
-          </li>
-          <li class="flow-step">
-            <div class="flow-visual flow-observations">
-              <img src="assets/flow-rgb.png?v=20261125-9" alt="工件与支撑面的可见光观测" width="176" height="88">
-              <img src="assets/flow-thermal.png?v=20261125-9" alt="同一视角的热红外观测" width="176" height="88">
-            </div>
-            <div class="flow-copy">
-              <span class="step-kicker">观测</span>
-              <h3>查看同步观测</h3>
-              <p>可见光与热红外</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+  <section class="section wrap" id="scenarios">
+   <header class="section-heading"><div><h2 data-zh="把温度带进任务，从工作台，到更远的地方。" data-en="Temperature in action, from the workbench to worlds beyond.">把温度带进任务，从工作台，到更远的地方。</h2></div></header>
+   <div class="scenario-browser"><div class="scenario-panels"><article id="panel-pcb-rework" class="scene-panel" role="tabpanel" aria-labelledby="tab-pcb-rework" >
+ <div class="scene-player"><video controls playsinline preload="none" poster="assets/demos/pcb-rework.jpg" data-src="assets/demos/pcb-rework.mp4" aria-label="PCB 返修" data-aria-zh="PCB 返修" data-aria-en="PCB rework"></video></div>
+ <div class="scene-caption"><h3 data-zh="多品种 PCB 混线返修" data-en="High-mix PCB rework">多品种 PCB 混线返修</h3><p data-zh="板型、元件布局与散热条件随任务变化，固定流程和加热曲线难以通用。温度具身智能的目标，是让机器人根据现场 PCB 结构与温度反馈动态调整加热策略，适应板型切换与随机到达的返修任务。" data-en="Board designs, component layouts and heat dissipation vary between jobs, so a fixed procedure and heating profile cannot serve every board. Temperature-aware embodied intelligence aims to adapt heating to the current PCB structure and temperature feedback, accommodating different boards and jobs arriving in any order.">板型、元件布局与散热条件随任务变化，固定流程和加热曲线难以通用。温度具身智能的目标，是让机器人根据现场 PCB 结构与温度反馈动态调整加热策略，适应板型切换与随机到达的返修任务。</p></div></article><article id="panel-moon" class="scene-panel" role="tabpanel" aria-labelledby="tab-moon" hidden>
+ <div class="scene-player"><video controls playsinline preload="none" poster="assets/demos/moon.jpg" data-src="assets/demos/moon.mp4" aria-label="月面装配" data-aria-zh="月面装配" data-aria-en="Lunar assembly"></video></div>
+ <div class="scene-caption"><h3 data-zh="先降温，再装配。" data-en="Cool first. Then assemble.">先降温，再装配。</h3><p data-zh="温度改变零件的配合条件。观察局部降温后，装配过程如何变化。" data-en="Temperature changes how parts fit. Observe assembly after local cooling.">温度改变零件的配合条件。观察局部降温后，装配过程如何变化。</p></div></article><article id="panel-weld" class="scene-panel" role="tabpanel" aria-labelledby="tab-weld" hidden>
+ <div class="scene-player"><video controls playsinline preload="none" poster="assets/demos/weld.jpg" data-src="assets/demos/weld.mp4" aria-label="复杂焊接" data-aria-zh="复杂焊接" data-aria-en="Complex welding"></video></div>
+ <div class="scene-caption"><h3 data-zh="沿着焊缝，调整热输入。" data-en="Adapt heat along the seam.">沿着焊缝，调整热输入。</h3><p data-zh="结构与散热条件不同，观察功率、角度和进给速度对温度的影响。" data-en="Explore how power, angle and feed rate affect temperature across different structures.">结构与散热条件不同，观察功率、角度和进给速度对温度的影响。</p></div></article><article id="panel-tunnel" class="scene-panel" role="tabpanel" aria-labelledby="tab-tunnel" hidden>
+ <div class="scene-player"><video controls playsinline preload="none" poster="assets/demos/tunnel.jpg" data-src="assets/demos/tunnel.mp4" aria-label="隧道救援" data-aria-zh="隧道救援" data-aria-en="Tunnel rescue"></video></div>
+ <div class="scene-caption"><h3 data-zh="动手之前，多看一层。" data-en="Look deeper before acting.">动手之前，多看一层。</h3><p data-zh="结合可见光与热观测，分析事故车辆中可行的破拆区域。" data-en="Use visible and thermal observations to examine possible cutting regions in a damaged vehicle.">结合可见光与热观测，分析事故车辆中可行的破拆区域。</p></div></article><article id="panel-orbital" class="scene-panel" role="tabpanel" aria-labelledby="tab-orbital" hidden>
+ <div class="scene-player"><video controls playsinline preload="none" poster="assets/demos/orbital.jpg" data-src="assets/demos/orbital.mp4" aria-label="轨道维修" data-aria-zh="轨道维修" data-aria-en="Orbital repair"></video></div>
+ <div class="scene-caption"><h3 data-zh="先处理冻结，再尝试展开。" data-en="Warm the mechanism. Try again.">先处理冻结，再尝试展开。</h3></div></article></div><div class="scene-tabs" role="tablist" aria-label="选择任务场景" data-aria-zh="选择任务场景" data-aria-en="Choose a scenario"><button class="scene-tab" id="tab-pcb-rework" role="tab" aria-controls="panel-pcb-rework" aria-selected="true" tabindex="0" data-scene="pcb-rework"><img src="assets/demos/pcb-rework.jpg" alt="" loading="lazy"><span data-zh="PCB 返修" data-en="PCB rework">PCB 返修</span></button><button class="scene-tab" id="tab-moon" role="tab" aria-controls="panel-moon" aria-selected="false" tabindex="-1" data-scene="moon"><img src="assets/demos/moon.jpg" alt="" loading="lazy"><span data-zh="月面装配" data-en="Lunar assembly">月面装配</span></button><button class="scene-tab" id="tab-weld" role="tab" aria-controls="panel-weld" aria-selected="false" tabindex="-1" data-scene="weld"><img src="assets/demos/weld.jpg" alt="" loading="lazy"><span data-zh="复杂焊接" data-en="Complex welding">复杂焊接</span></button><button class="scene-tab" id="tab-tunnel" role="tab" aria-controls="panel-tunnel" aria-selected="false" tabindex="-1" data-scene="tunnel"><img src="assets/demos/tunnel.jpg" alt="" loading="lazy"><span data-zh="隧道救援" data-en="Tunnel rescue">隧道救援</span></button><button class="scene-tab" id="tab-orbital" role="tab" aria-controls="panel-orbital" aria-selected="false" tabindex="-1" data-scene="orbital"><img src="assets/demos/orbital.jpg" alt="" loading="lazy"><span data-zh="轨道维修" data-en="Orbital repair">轨道维修</span></button></div></div>
+  </section>
 
-    <section class="section" id="interaction" aria-labelledby="interaction-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="interaction-title">高精度热量交换仿真</h2>
-          <p>机器人移动一个温度高于环境的工件。接触期间，热量传递到支撑表面；工件移开后，原接触区域仍保留余热。</p>
-        </header>
+  <section class="history-section" id="interaction"><div class="wrap">
+   <header class="section-heading"><div><p class="eyebrow"><span data-zh="再看一次接触" data-en="A CLOSER LOOK AT CONTACT">再看一次接触</span></p><h2 data-zh="物体移开了，温度还在变化。" data-en="The object moves. The temperature keeps changing.">物体移开了，温度还在变化。</h2></div></header>
+   <div class="history-layout">
+    <div class="history-view"><div class="media-label"><span>RGB / THERMAL</span><output id="frame-time">171.8 s</output></div>
+     <div class="paired-observations"><figure><img id="compare-rgb" src="assets/sequence/transfer-rgb-1.png" alt="可见光观测" data-alt-zh="可见光观测" data-alt-en="RGB observation" loading="lazy"><figcaption>RGB</figcaption></figure><figure><img id="compare-thermal" src="assets/sequence/transfer-thermal-1.png" alt="热红外观测" data-alt-zh="热红外观测" data-alt-en="Thermal observation" loading="lazy"><figcaption>THERMAL</figcaption></figure></div>
+     <p class="paired-note" data-zh="选择右侧时刻，查看对应的两种观测。" data-en="Choose an instant to inspect both observations.">选择右侧时刻，查看对应的两种观测。</p>
+    </div>
+    <div class="history-controls"><p class="eyebrow"><span data-zh="选择一个时刻" data-en="CHOOSE AN INSTANT">选择一个时刻</span></p>
+     <button type="button" class="frame-button" data-frame="1" aria-pressed="true"><span data-zh="抓取 A" data-en="Grasp A">抓取 A</span><span>171.8 s</span></button><button type="button" class="frame-button" data-frame="2" aria-pressed="false"><span data-zh="放置 B" data-en="Place at B">放置 B</span><span>179.0 s</span></button><button type="button" class="frame-button" data-frame="3" aria-pressed="false"><span data-zh="再次抓持" data-en="Grasp again">再次抓持</span><span>215.0 s</span></button><button type="button" class="frame-button" data-frame="4" aria-pressed="false"><span data-zh="观察余热" data-en="Residual heat">观察余热</span><span>279.8 s</span></button>
+     <details class="full-demo"><summary><span data-zh="观看完整热交互视频" data-en="Watch the thermal interaction">观看完整热交互视频</span></summary><video controls playsinline preload="none" poster="assets/thermal-history-poster.jpg" data-src="assets/thermal-history-demo.mp4" aria-label="热交互视频" data-aria-zh="热交互视频" data-aria-en="Thermal interaction video"></video></details>
+    </div>
+   </div>
+  </div></section>
 
-        <div class="core-media">
-          <video class="core-video core-desktop" controls playsinline preload="none" poster="assets/thermal-history-poster.jpg?v=20261125-9" aria-label="热工件接触、转移与冷却的同步可见光和热红外观测">
-            <source src="assets/thermal-history-demo.mp4?v=20261125-9" type="video/mp4">
-          </video>
-          <video class="core-video core-mobile" controls playsinline preload="none" poster="assets/thermal-history-mobile-poster.jpg?v=20261125-9" aria-label="上下排列的可见光和热红外热交互观测">
-            <source src="assets/thermal-history-mobile.mp4?v=20261125-9" type="video/mp4">
-          </video>
-        </div>
-        <ol class="stage-list">
-          <li class="stage-contact">
-            <span class="stage-index">01</span>
-            <h3>接触</h3>
-            <p>热工件与支撑表面接触，接触区域逐渐升温。</p>
-          </li>
-          <li class="stage-transfer">
-            <span class="stage-index">02</span>
-            <h3>转移</h3>
-            <p>机器人移走工件，原接触位置仍可观察到余热。</p>
-          </li>
-          <li class="stage-cooling">
-            <span class="stage-index">03</span>
-            <h3>冷却</h3>
-            <p>余热随时间消退，而机器人的后续操作需要考虑正在变化的热状态。</p>
-          </li>
-        </ol>
-        <div class="stage-timeline" aria-label="时间轴：仿真时间从左向右推进">
-          <div class="timeline-heading"><strong>时间轴</strong><span>仿真时间，从左向右 →</span></div>
-          <div class="timeline-track">
-            <div class="timeline-segment timeline-contact"><span class="timeline-node"></span><span class="timeline-line"></span><div class="timeline-times"><span>0 s</span><span>174.3 s</span></div></div>
-            <div class="timeline-segment timeline-transfer"><span class="timeline-node"></span><span class="timeline-line"></span><div class="timeline-times"><span>174.3 s</span><span>218.8 s</span></div></div>
-            <div class="timeline-segment timeline-cooling"><span class="timeline-node"></span><span class="timeline-line"></span><div class="timeline-times"><span>218.8 s</span><span>339.8 s</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section class="section wrap" id="platform">
+   <header class="section-heading"><div><p class="eyebrow"><span data-zh="TRR 如何工作" data-en="HOW TRR WORKS">TRR 如何工作</span></p><h2 data-zh="把操作过程，变成可观察的数据。" data-en="Turn interactions into observations.">把操作过程，变成可观察的数据。</h2></div></header>
+   <div class="workflow">
+    <article><div class="workflow-icon"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="m12 24 28-15 28 15-28 16zM12 24v24l28 15 28-15V24M40 40v23"/></svg></div><h3 data-zh="配置场景" data-en="Configure">配置场景</h3><p data-zh="机器人、工件、材料、相机与初始温度。" data-en="Robots, objects, materials, cameras and initial temperatures.">机器人、工件、材料、相机与初始温度。</p></article>
+    <article><div class="workflow-icon"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M16 56h32M26 56V40l24-17-9-15M50 23l13 8 4 14M60 45h14M60 45v9m14-9v9"/><circle cx="26" cy="40" r="5"/><circle cx="50" cy="23" r="5"/></svg></div><h3 data-zh="执行操作" data-en="Interact">执行操作</h3><p data-zh="抓取、接触、移动，或对目标区域加热。" data-en="Grasp, make contact, move or heat a target region.">抓取、接触、移动，或对目标区域加热。</p></article>
+    <article><div class="workflow-icon"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M14 48c8-25 15 14 23-11s14 14 28-21M14 36c8-25 15 14 23-11s14 14 28-21M14 60c8-25 15 14 23-11s14 14 28-21"/></svg></div><h3 data-zh="计算热状态" data-en="Simulate">计算热状态</h3><p data-zh="跟随操作，模拟升温、传热与冷却。" data-en="Simulate heating, heat transfer and cooling as the robot acts.">跟随操作，模拟升温、传热与冷却。</p></article>
+    <article><div class="workflow-icon"><svg viewBox="0 0 80 64" aria-hidden="true"><rect x="8" y="8" width="46" height="32" rx="3"/><path d="M26 40v15m-10 0h28"/><rect x="34" y="23" width="38" height="30" rx="3"/></svg></div><h3 data-zh="获取同步观测" data-en="Observe">获取同步观测</h3><p data-zh="记录可见光、热红外与对应操作信息。" data-en="Record RGB, thermal views and corresponding action information.">记录可见光、热红外与对应操作信息。</p></article>
+   </div>
+   <div class="product-note" id="product"><p data-zh="围绕具体任务组织仿真数据，分析不同操作条件下的过程，为策略训练与评估提供观测。" data-en="Organize simulation data around a task, study different operating conditions, and provide observations for policy training and evaluation.">围绕具体任务组织仿真数据，分析不同操作条件下的过程，为策略训练与评估提供观测。</p></div>
+  </section>
 
-    <section class="section" id="scenarios" aria-labelledby="scenarios-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="scenarios-title">机器人在温度变化中操作的例子</h2>
-          <p>不同任务中的热状态会改变操作条件，进而需要机器人不断调整操作策略。以下案例展示 TRR 中的相关仿真过程。</p>
-        </header>
-
-        <div class="scenario-browser">
-          <div class="scenario-tabs" role="tablist" aria-label="选择应用场景">
-            <button id="tab-moon" type="button" role="tab" aria-selected="true" aria-controls="panel-moon" data-scene="moon">月面装配</button>
-            <button id="tab-weld" type="button" role="tab" aria-selected="false" aria-controls="panel-weld" data-scene="weld" tabindex="-1">复杂焊接</button>
-            <button id="tab-desolder" type="button" role="tab" aria-selected="false" aria-controls="panel-desolder" data-scene="desolder" tabindex="-1">双臂换芯</button>
-            <button id="tab-tunnel" type="button" role="tab" aria-selected="false" aria-controls="panel-tunnel" data-scene="tunnel" tabindex="-1">隧道救援</button>
-            <button id="tab-orbital" type="button" role="tab" aria-selected="false" aria-controls="panel-orbital" data-scene="orbital" tabindex="-1">轨道维修</button>
-          </div>
-
-          <div class="scenario-panels">
-            <article class="scene-panel" id="panel-moon" role="tabpanel" aria-labelledby="tab-moon" data-panel="moon">
-              <div class="scene-video-frame"><video controls playsinline preload="none" poster="assets/demos/moon.jpg?v=20261202" data-src="assets/demos/moon.mp4?v=20261202" aria-label="月面装配同步可见光与温度仿真"><a href="assets/demos/moon.mp4?v=20261202">播放月面装配视频</a></video></div>
-              <h3>月面装配</h3>
-              <p><strong>受热膨胀影响精密装配。</strong>对局部区域降温，再观察装配过程的变化。</p>
-            </article>
-            <article class="scene-panel" id="panel-weld" role="tabpanel" aria-labelledby="tab-weld" data-panel="weld" hidden>
-              <div class="scene-video-frame"><video controls playsinline preload="none" poster="assets/demos/weld.jpg?v=20261202" data-src="assets/demos/weld.mp4?v=20261202" aria-label="复杂焊接同步可见光与温度仿真"><a href="assets/demos/weld.mp4?v=20261202">播放复杂焊接视频</a></video></div>
-              <h3>复杂焊接</h3>
-              <p><strong>焊缝结构与散热条件耦合，固定焊接参数不可行。</strong>调整功率、角度与进给速度，观察焊接区域的温度演变。</p>
-            </article>
-            <article class="scene-panel" id="panel-desolder" role="tabpanel" aria-labelledby="tab-desolder" data-panel="desolder" hidden>
-              <div class="scene-video-frame"><video controls playsinline preload="none" poster="assets/demos/desolder.jpg?v=20261202" data-src="assets/demos/desolder.mp4?v=20261202" aria-label="双臂换芯同步可见光与温度仿真"><a href="assets/demos/desolder.mp4?v=20261202">播放双臂换芯视频</a></video></div>
-              <h3>双臂换芯</h3>
-              <p><strong>密集电路板上的拆卸与安装需要精细的温度控制。</strong>双臂协作拆下受损芯片，完成新芯片安装。</p>
-            </article>
-            <article class="scene-panel" id="panel-tunnel" role="tabpanel" aria-labelledby="tab-tunnel" data-panel="tunnel" hidden>
-              <div class="scene-video-frame"><video controls playsinline preload="none" poster="assets/demos/tunnel.jpg?v=20261202" data-src="assets/demos/tunnel.mp4?v=20261202" aria-label="隧道救援同步可见光与温度仿真"><a href="assets/demos/tunnel.mp4?v=20261202">播放隧道救援视频</a></video></div>
-              <h3>隧道救援</h3>
-              <p><strong>事故车辆内部电路油路情况未知，且存在短路风险。</strong>查阅资料，并观察、推断可行破拆区域，救出被困人员。</p>
-            </article>
-            <article class="scene-panel" id="panel-orbital" role="tabpanel" aria-labelledby="tab-orbital" data-panel="orbital" hidden>
-              <div class="scene-video-frame"><video controls playsinline preload="none" poster="assets/demos/orbital.jpg?v=20261202" data-src="assets/demos/orbital.mp4?v=20261202" aria-label="轨道维修同步可见光与温度仿真"><a href="assets/demos/orbital.mp4?v=20261202">播放轨道维修视频</a></video></div>
-              <h3>轨道维修</h3>
-              <p><strong>剪断卡带后，低温展开机构仍然受阻。</strong>局部加热后，在限力条件下再次尝试操作。</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="platform" aria-labelledby="platform-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="platform-title">工作流程</h2>
-          <p>配置工件、材料与初始热状态，在机器人操作过程中推进热仿真，并记录对应的观测与操作信息。</p>
-        </header>
-        <div class="data-layout">
-          <div class="data-steps">
-            <article>
-              <h3>配置场景</h3>
-              <p>设置机器人、可见光/热红外相机参数、工件、材料属性与初始温度，定义需要模拟的操作条件和操作目标。</p>
-            </article>
-            <article>
-              <h3>运行交互</h3>
-              <p>在操作过程中计算热状态变化，观察接触、转移和冷却留下的影响。</p>
-            </article>
-            <article>
-              <h3>记录结果</h3>
-              <p>获取时间对应的图像、温度与操作信息，用于分析过程和比较不同条件下的表现。</p>
-            </article>
-            <p class="data-note">这些同步数据可用于机器人策略的训练或评估，具体用途取决于任务定义和数据格式。</p>
-          </div>
-          <figure class="output-figure research-sequence">
-            <section class="sequence-group" aria-label="转运与再抓持">
-              <h3 class="sequence-group-title">转运与再抓持</h3>
-              <div class="sequence-content">
-                <div class="sequence-frames">
-                  <div class="sequence-frame"><span class="sequence-time">抓取 A · 171.8 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/transfer-rgb-1.png?v=20261125-9" alt="抓取A时的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/transfer-thermal-1.png?v=20261125-9" alt="抓取A时的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">放置 B · 179.0 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/transfer-rgb-2.png?v=20261125-9" alt="放置B时的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/transfer-thermal-2.png?v=20261125-9" alt="放置B时的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">再次抓持 · 215.0 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/transfer-rgb-3.png?v=20261125-9" alt="再次抓持时的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/transfer-thermal-3.png?v=20261125-9" alt="再次抓持时的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">余热 · 279.8 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/transfer-rgb-4.png?v=20261125-9" alt="余热阶段的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/transfer-thermal-4.png?v=20261125-9" alt="余热阶段的温度场"></div>
-                </div>
-              </div>
-            </section>
-            <section class="sequence-group" aria-label="支撑冷却">
-              <h3 class="sequence-group-title">支撑冷却</h3>
-              <div class="sequence-content">
-                <div class="sequence-frames">
-                  <div class="sequence-frame"><span class="sequence-time">初始接触 · 0.0 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/cooling-rgb-1.png?v=20261125-9" alt="初始接触的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/cooling-thermal-1.png?v=20261125-9" alt="初始接触的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">支撑冷却 · 201.0 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/cooling-rgb-2.png?v=20261125-9" alt="支撑冷却的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/cooling-thermal-2.png?v=20261125-9" alt="支撑冷却的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">抓取 · 603.0 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/cooling-rgb-3.png?v=20261125-9" alt="抓取的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/cooling-thermal-3.png?v=20261125-9" alt="抓取时的温度场"></div>
-                  <div class="sequence-frame"><span class="sequence-time">余热 · 680.5 s</span><span class="sequence-label">RGB</span><img src="assets/sequence/cooling-rgb-4.png?v=20261125-9" alt="余热阶段的可见光画面"><span class="sequence-label">热像</span><img src="assets/sequence/cooling-thermal-4.png?v=20261125-9" alt="余热阶段的温度场"></div>
-                </div>
-              </div>
-            </section>
-            <figcaption>同步 RGB 与温度场观测。</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="product" aria-labelledby="product-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="product-title">产品形式与可用领域</h2>
-        </header>
-        <div class="domain-layout">
-          <article>
-            <h3>产品形式</h3>
-            <p>机器人可见光-热红外训练、测试仿真数据，配套端到端热红外-可见光机器人操作策略算法。</p>
-          </article>
-          <article>
-            <h3>可用领域</h3>
-            <p>高价值非标焊接、巡检处理一体、智能打磨、无人操作等领域。载体可采用机械臂、机器狗、机器狗配合机械臂等形式。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="evidence" aria-labelledby="evidence-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="evidence-title">方法与验证</h2>
-          <p>研究方法、实验条件与验证结果见公开论文。</p>
-        </header>
-      </div>
-    </section>
-
-    <section class="section resources-section" id="resources" aria-labelledby="resources-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="resources-title">论文与代码</h2>
-        </header>
-        <div class="resource-list">
-          <a class="resource-row" href="https://arxiv.org/html/2611.20792v1" target="_blank" rel="noopener">
-            <strong>论文</strong>
-            <span>阅读 TRR 的研究方法、实验设置与验证结果。</span>
-            <span class="resource-action">阅读论文 ↗</span>
-          </a>
-          <a class="resource-row" href="https://github.com/BeverYang/TRR-Thermal-Renderer-for-Robot" target="_blank" rel="noopener">
-            <strong>代码</strong>
-            <span>查看项目源码、公开资料与版本记录。</span>
-            <span class="resource-action">查看 GitHub ↗</span>
-          </a>
-        </div>
-
-        <div class="team-block">
-          <div class="team-logos">
-            <img src="assets/bit-logo-mono.png?v=20261125-9" alt="北京理工大学" height="44">
-            <img src="assets/chizhi-brand.png?v=20261125-9" alt="CHIZHI LAB 炽智实验室" height="44">
-          </div>
-          <div class="team-copy">
-            <h3>团队</h3>
-            <p>Biwen Yang、Zhe Cao、Jin Zhang、Haoyang Sun、Zonglu Hu、Jintao Zhao、Zhehao Zhang、Kaizheng Chen、Chengyi Liu、Chengyu Wei、Siyuan Wu、Ruiheng Zhang</p>
-            <p>北京理工大学 · 炽智实验室 · 通讯作者：Ruiheng Zhang</p>
-          </div>
-        </div>
-
-        <div class="future-note">
-          <h3>后续方向</h3>
-          <p>后续工作将探索更多生产作业中的物理过程，扩展机器人操作仿真的任务范围和支持场景，并接入更多厂商的热红外、可见光相机。</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">TRR · Thermal Renderer for Robot</div>
-  </footer>
-</body>
-</html>
+  <section class="resources-section" id="resources"><div class="wrap">
+   <div class="resource-heading" id="evidence"><p class="eyebrow"><span data-zh="继续探索" data-en="EXPLORE FURTHER">继续探索</span></p><h2 data-zh="从这里，深入 TRR。" data-en="Take a closer look at TRR.">从这里，深入 TRR。</h2></div>
+   <div class="resource-grid"><a href="https://arxiv.org/html/2611.20792v1" target="_blank" rel="noopener"><span class="resource-type">RESEARCH</span><h3 data-zh="阅读论文" data-en="Read the paper">阅读论文</h3><p data-zh="研究方法、实验设置与验证结果。" data-en="Methods, experimental setup and validation results.">研究方法、实验设置与验证结果。</p><span class="resource-bottom">arXiv · 2611.20792</span></a><a href="https://github.com/BeverYang/TRR-Thermal-Renderer-for-Robot" target="_blank" rel="noopener"><span class="resource-type">PROJECT</span><h3 data-zh="项目与公开资料" data-en="Project &amp; resources">项目与公开资料</h3><p data-zh="访问 GitHub 项目，查看公开资料与更新。" data-en="Visit the GitHub project for public resources and updates.">访问 GitHub 项目，查看公开资料与更新。</p><span class="resource-bottom">GitHub · BeverYang / TRR</span></a></div>
+   <div class="team"><div class="team-logos"><img src="assets/bit-logo-mono.png" alt="北京理工大学" data-alt-zh="北京理工大学" data-alt-en="Beijing Institute of Technology" loading="lazy"><img src="assets/chizhi-brand.png" alt="炽智实验室" data-alt-zh="炽智实验室" data-alt-en="CHIZHI LAB" loading="lazy"></div><div><h3 data-zh="北京理工大学 · 炽智实验室" data-en="Beijing Institute of Technology · CHIZHI LAB">北京理工大学 · 炽智实验室</h3><p>Biwen Yang, Zhe Cao, Jin Zhang, Haoyang Sun, Zonglu Hu, Jintao Zhao, Zhehao Zhang, Kaizheng Chen, Chengyi Liu, Chengyu Wei, Siyuan Wu, Ruiheng Zhang</p><p class="corresponding" data-zh="通讯作者：Ruiheng Zhang" data-en="Corresponding author: Ruiheng Zhang">通讯作者：Ruiheng Zhang</p><div class="team-contact"><a href="mailto:biwen.yang@bit.edu.cn"><span>Biwen Yang</span>biwen.yang@bit.edu.cn</a><a href="mailto:ruiheng.zhang@bit.edu.cn"><span>Ruiheng Zhang</span>ruiheng.zhang@bit.edu.cn</a></div></div></div>
+  </div></section>
+ </main>
+ <footer class="wrap footer"><a class="footer-logo" href="#overview">TRR<span>.</span></a><span>Thermal Renderer for Robot</span><a href="#overview"><span data-zh="回到顶部" data-en="Back to top">回到顶部</span></a></footer>
+ <noscript><style>.scene-panel[hidden]{display:block;margin-top:2rem}.scene-tabs,.history-controls,.range-label,#compare-range,#language{display:none}.comparison-overlay,.comparison-line{display:none}</style><p class="wrap">启用 JavaScript 可切换语言和使用交互演示。Enable JavaScript for interactive controls.</p></noscript>
+</body></html>
