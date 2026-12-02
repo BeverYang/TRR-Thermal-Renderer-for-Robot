@@ -1,6 +1,6 @@
 # 展示素材与来源
 
-`demos/` 为五个场景的现行参考控制视频及封面，文件摘要、分辨率、时长和来源见 [媒体清单](demos/manifest.json)。轨道维修使用用户暂时验收通过的 90 秒版本，未使用此前被拒绝的视频。
+`demos/` 为五个场景的现行参考控制视频及封面，文件摘要、分辨率、时长和来源见 [媒体清单](demos/manifest.json)。五处视频于 2026-12-02 同步至已验收工程版本，保持原视频编码和温度显示；电路板位置使用双臂换芯视频。封面均取自对应新视频的实际帧。
 
 - 机器人模型来源：[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)。
 - 月面纹理来源：[Poly Haven Moon 01](https://polyhaven.com/a/moon_01)。
